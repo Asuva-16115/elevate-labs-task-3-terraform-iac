@@ -19,29 +19,28 @@ The project uses Terraform to pull an Nginx Docker image, create a container, ex
 
 ## 3. Architecture
 
-The deployment follows this workflow:
+The following diagram illustrates how Terraform provisions and manages the Docker-based Nginx web server.
 
-```text
-Terraform Configuration
-        |
-        v
-Terraform Provider
-        |
-        v
-Docker Provider
-        |
-        v
-Pull Nginx Image
-        |
-        v
-Create Docker Container
-        |
-        v
-Port Mapping: 8080 -> 80
-        |
-        v
-Access Nginx at localhost:8080
-```
+```mermaid
+flowchart TD
+    A["Terraform Configuration<br/>main.tf, variables.tf, outputs.tf"] 
+    B["Terraform CLI"]
+    C["Docker Provider<br/>kreuzwerker/docker"]
+    D["Docker Engine<br/>Docker Desktop"]
+    E["Pull Nginx Image<br/>nginx:alpine"]
+    F["Create Docker Container<br/>terraform-iac-container"]
+    G["Port Mapping<br/>localhost:8080 → Container:80"]
+    H["Nginx Web Server"]
+    I["Browser Access<br/>http://localhost:8080"]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    H --> I
 
 ## 4. Project Structure
 
