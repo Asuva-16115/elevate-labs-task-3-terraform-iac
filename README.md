@@ -23,15 +23,15 @@ The following diagram illustrates how Terraform provisions and manages the Docke
 
 ```mermaid
 flowchart TD
-    A["Terraform Configuration<br/>main.tf, variables.tf, outputs.tf"] 
+    A["Terraform Configuration"]
     B["Terraform CLI"]
-    C["Docker Provider<br/>kreuzwerker/docker"]
-    D["Docker Engine<br/>Docker Desktop"]
-    E["Pull Nginx Image<br/>nginx:alpine"]
-    F["Create Docker Container<br/>terraform-iac-container"]
-    G["Port Mapping<br/>localhost:8080 → Container:80"]
+    C["Docker Provider"]
+    D["Docker Engine - Docker Desktop"]
+    E["Pull Nginx Image - nginx:alpine"]
+    F["Create Docker Container"]
+    G["Port Mapping - 8080 to 80"]
     H["Nginx Web Server"]
-    I["Browser Access<br/>http://localhost:8080"]
+    I["Browser Access - localhost:8080"]
 
     A --> B
     B --> C
@@ -41,6 +41,16 @@ flowchart TD
     F --> G
     G --> H
     H --> I
+```
+
+### Infrastructure Management
+
+Terraform manages the infrastructure lifecycle through:
+
+- **Plan:** Preview infrastructure changes.
+- **Apply:** Provision the Docker image and container.
+- **State:** Track managed infrastructure resources.
+- **Destroy:** Remove provisioned infrastructure.
 
 ## 4. Project Structure
 
